@@ -8,13 +8,14 @@ LIC_FILES_CHKSUM = "file://src/odhcp6c.c;beginline=1;endline=13;md5=41d01a2c8e6a
 SECTION = "base"
 DEPENDS = "libubox"
 
-SRCREV_odhcp6c = "0ffa3a31f7146d320214f431291c1196070a010f"
+SRCREV_odhcp6c = "10a52220aec9d45803518d8cc4d63e552484ed61"
 
 SRC_URI = "\
           git://git.openwrt.org/project/odhcp6c.git;protocol=https;branch=master;name=odhcp6c \
+          file://0001-Fix-build-with-clang.patch \
           "
 
-OF = "${S}/openwrt/package/network/ipv6/odhcp6c/files"
+OF = "${OPENWRT_BASEPATH}/package/network/ipv6/odhcp6c/files"
 
 inherit cmake pkgconfig openwrt openwrt-services openwrt-base-files
 

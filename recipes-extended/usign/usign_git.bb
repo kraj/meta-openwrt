@@ -9,7 +9,7 @@ SECTION = "base"
 
 SRC_URI = "git://git.openwrt.org/project/usign.git;protocol=https;branch=master \
           "
-SRCREV = "f1f65026a94137c91b5466b149ef3ea3f20091e9"
+SRCREV = "c4c72b1b07945ee192361dc751291a7c98d6adcd"
 
 
 inherit cmake pkgconfig

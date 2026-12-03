@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Felix Fietkau <nbd@nbd.name>
+Date: Sat, 17 Oct 2026 20:07:47 +0200
+Subject: [PATCH] build: generate ethtool-modes.h in an out-of-tree build
+
+The custom command for ethtool-modes.h runs ./make_ethtool_modes_h.sh
+from the build directory. In a build directory other than the source
+directory the script is not found and the build fails with error 127.
+
+Run the script from the source directory, and add the build directory
+to the include path for the generated header.
+
+Fixes: f429bd94f99e ("system-linux: switch to new ETHTOOL_xLINKSETTINGS API")
+Upstream-Status: Backport [https://git.openwrt.org/?p=project/netifd.git;a=commit;h=80e17d8b74aa9841483d20b4de1425116f09eb04]
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+Signed-off-by: Khem Raj <raj.khem@gmail.com>
+---
+ CMakeLists.txt | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index d624961..8c2541f 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -52,10 +52,11 @@ ENDIF()
+ 
+ ADD_CUSTOM_COMMAND(
+ 	OUTPUT ethtool-modes.h
+-	COMMAND ./make_ethtool_modes_h.sh ${CMAKE_C_COMPILER} > ./ethtool-modes.h
+-	DEPENDS ./make_ethtool_modes_h.sh
++	COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/make_ethtool_modes_h.sh ${CMAKE_C_COMPILER} > ./ethtool-modes.h
++	DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/make_ethtool_modes_h.sh
+ )
+ ADD_CUSTOM_TARGET(ethtool-modes-h DEPENDS ethtool-modes.h)
++INCLUDE_DIRECTORIES(${CMAKE_CURRENT_BINARY_DIR})
+ 
+ IF("${CMAKE_SYSTEM_NAME}" MATCHES "Linux" AND NOT DUMMY_MODE)
+ 	SET(SOURCES ${SOURCES} system-linux.c)

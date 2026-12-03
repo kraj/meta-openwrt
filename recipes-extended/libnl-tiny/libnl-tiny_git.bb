@@ -7,10 +7,7 @@ LICENSE = "LGPL-2.1-only"
 LIC_FILES_CHKSUM = "file://nl.c;startline=4;endline=7;md5=f16bd5d25e622bb3001bab76be1f9f91"
 SECTION = "libs"
 
-SRCREV = "8e0555fb39f51a5d6436b4f1370850caa03611ea"
+SRCREV = "40493a655d8caa2ccf5206dde1e733abe2920432"
 SRC_URI = "git://git.openwrt.org/project/libnl-tiny.git;protocol=https;branch=master"
 
 inherit cmake pkgconfig
-
-FILES_SOLIBSDEV = ""
-FILES:${PN} += "${libdir}/*.so"

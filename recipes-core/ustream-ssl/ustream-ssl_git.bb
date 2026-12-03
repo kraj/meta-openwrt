@@ -11,7 +11,7 @@ DEPENDS = "libubox openssl"
 SRC_URI = "git://git.openwrt.org/project/ustream-ssl.git;protocol=https;branch=master \
           "
 
-SRCREV = "868fd8812f477c110f9c6c5252c0bd172167b94c"
+SRCREV = "99f1c0db5a729f615bc5114b3b52fd8ac8083f34"
 
 
 inherit cmake pkgconfig openwrt
@@ -20,12 +20,17 @@ do_install:append() {
 	install -d ${D}${includedir}/libubox
 	install -m 0644 ${S}/*.h ${D}${includedir}/libubox
 
-	install -dm 0755 ${D}${base_libdir}
-	mv ${D}${libdir}/libustream-ssl.so ${D}${base_libdir}/libustream-ssl.so
-	rmdir --ignore-fail-on-non-empty ${D}${libdir}
+	if [ "${base_libdir}" != "${libdir}" ]; then
+		install -dm 0755 ${D}${base_libdir}
+		mv ${D}${libdir}/libustream-ssl.so ${D}${base_libdir}/libustream-ssl.so
+		rmdir --ignore-fail-on-non-empty ${D}${libdir}
+	fi
 }
 
 FILES:${PN}  += "${base_libdir}/*"
 FILES:${PN}-dbg  += "${libdir}/lua/5.*/.debug"
 
 RDEPENDS:${PN} += "libcrypto libssl"
+
+# X509_check_host() is deprecated in OpenSSL 4.1 and the build uses -Werror
+CFLAGS += "-DOPENSSL_SUPPRESS_DEPRECATED"

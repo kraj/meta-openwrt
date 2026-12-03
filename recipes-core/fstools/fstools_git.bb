@@ -13,9 +13,10 @@ DEPENDS += "util-linux ubus"
 
 SRC_URI = "git://git.openwrt.org/project/fstools.git;protocol=https;branch=master \
            file://0001-Define-GLOB_ONLYDIR-if-not-available.patch \
+           file://0001-libubi-Use-void-to-mark-unused-descriptors.patch \
           "
 
-SRCREV = "8c213b0416b1a9411725f3c138d6c8b60032fd2b"
+SRCREV = "16718b6e3c0fc7db7be6ae5848db0eae88ac8a8b"
 
 
 inherit cmake pkgconfig openwrt
@@ -30,9 +31,8 @@ PACKAGECONFIG ??= "extroot"
 PACKAGECONFIG[extroot] = "-DCMAKE_UBIFS_EXTROOT=ON,,libubox uci,"
 
 do_install:append() {
-	install -dm 0755 ${D}/sbin
-	ln -s /usr/sbin/mount_root ${D}/sbin/mount_root
-	ln -s /usr/sbin/jffs2reset ${D}/sbin/jffs2reset
+	openwrt_base_sbin_link /usr/sbin/mount_root
+	openwrt_base_sbin_link /usr/sbin/jffs2reset
 }
 
 FILES:${PN}  += "${libdir}/*"

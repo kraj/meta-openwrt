@@ -11,7 +11,7 @@ DEPENDS = "libubox uci ubus iptables"
 SRC_URI = "git://git.openwrt.org/project/firewall3.git;protocol=https;branch=master \
           "
 
-SRCREV = "12f6f143106257e0921c6ebbca2fe329cbeb3de6"
+SRCREV = "3a65fde5a3e675fdf2a24cb3f5d12d0a426be36e"
 
 
 inherit cmake pkgconfig openwrt openwrt-services openwrt-base-files

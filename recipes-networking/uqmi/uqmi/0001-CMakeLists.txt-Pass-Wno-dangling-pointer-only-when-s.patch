@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Khem Raj <raj.khem@gmail.com>
+Date: Wed, 2 Dec 2026 21:26:43 -0800
+Subject: [PATCH] CMakeLists.txt: Pass -Wno-dangling-pointer only when
+ supported
+
+The option is GCC-only; clang fails with an unknown warning option
+under -Werror.
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <raj.khem@gmail.com>
+---
+ CMakeLists.txt | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index f42b9cb..7fe58a4 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -5,7 +5,14 @@ PROJECT(uqmi C)
+ OPTION(BUILD_STATIC OFF)
+ OPTION(BUILD_UQMID OFF)
+ 
+-ADD_DEFINITIONS(-Os -ggdb -Wall -Werror --std=gnu99 -Wmissing-declarations -Wno-enum-conversion -Wno-dangling-pointer)
++ADD_DEFINITIONS(-Os -ggdb -Wall -Werror --std=gnu99 -Wmissing-declarations -Wno-enum-conversion)
++
++# -Wdangling-pointer is GCC-only
++INCLUDE(CheckCCompilerFlag)
++CHECK_C_COMPILER_FLAG(-Wdangling-pointer HAVE_WDANGLING_POINTER)
++IF(HAVE_WDANGLING_POINTER)
++  ADD_DEFINITIONS(-Wno-dangling-pointer)
++ENDIF()
+ 
+ SET(CMAKE_SHARED_LIBRARY_LINK_C_FLAGS "")
+ 

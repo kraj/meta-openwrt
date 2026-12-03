@@ -1,0 +1,129 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Khem Raj <raj.khem@gmail.com>
+Date: Wed, 2 Dec 2026 21:26:43 -0800
+Subject: [PATCH] Fix build with clang
+
+-Wimplicit-fallthrough=5, -Wshadow=local and -Wno-shadow=compatible-local
+are GCC-only spellings; clang rejects them under -Werror. Use them with
+GCC only and plain -Wimplicit-fallthrough otherwise.
+
+A declaration right after a label is a C23 extension that clang warns
+about in C11 mode; add a null statement after those labels.
+
+Add the printf format attribute to __iflog() so clang's
+-Wmissing-format-attribute is satisfied and its callers get format
+checking.
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <raj.khem@gmail.com>
+---
+ CMakeLists.txt  | 11 ++++++++---
+ src/config.c    |  8 ++++----
+ src/dhcpv6-ia.c |  2 +-
+ src/odhcpd.c    |  2 +-
+ src/odhcpd.h    |  2 +-
+ 5 files changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 06b9af4..389d22e 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -30,11 +30,16 @@ target_compile_options(${PROJECT_NAME} PRIVATE -Werror=implicit-function-declara
+ target_compile_options(${PROJECT_NAME} PRIVATE -Wformat)
+ target_compile_options(${PROJECT_NAME} PRIVATE -Werror=format-security)
+ target_compile_options(${PROJECT_NAME} PRIVATE -Werror=format-nonliteral)
+-target_compile_options(${PROJECT_NAME} PRIVATE -Wimplicit-fallthrough=5)
+-target_compile_options(${PROJECT_NAME} PRIVATE -Wno-shadow=compatible-local)
+ target_compile_options(${PROJECT_NAME} PRIVATE -Wno-unused-parameter)
+ target_compile_options(${PROJECT_NAME} PRIVATE -Wmissing-declarations)
+-target_compile_options(${PROJECT_NAME} PRIVATE -Wshadow=local)
++# The level and shadow variants of these warnings are GCC-only
++if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
++  target_compile_options(${PROJECT_NAME} PRIVATE -Wimplicit-fallthrough=5)
++  target_compile_options(${PROJECT_NAME} PRIVATE -Wno-shadow=compatible-local)
++  target_compile_options(${PROJECT_NAME} PRIVATE -Wshadow=local)
++else()
++  target_compile_options(${PROJECT_NAME} PRIVATE -Wimplicit-fallthrough)
++endif()
+ 
+ 
+ # Libraries
+diff --git a/src/config.c b/src/config.c
+index 5ff9295..5e1badd 100644
+--- a/src/config.c
++++ b/src/config.c
+@@ -937,7 +937,7 @@ static int parse_dnr_str(char *str, struct interface *iface)
+ 			continue;
+ 
+ 		switch (svc_key) {
+-		case DNR_SVC_MANDATORY:
++		case DNR_SVC_MANDATORY: ;
+ 			uint16_t mkeys[DNR_SVC_MAX];
+ 
+ 			svc_val_len = 0;
+@@ -975,7 +975,7 @@ static int parse_dnr_str(char *str, struct interface *iface)
+ 			dnr.svc_len += 4 + svc_val_len;
+ 			break;
+ 
+-		case DNR_SVC_ALPN:
++		case DNR_SVC_ALPN: ;
+ 			size_t len_off;
+ 
+ 			tmp = realloc(dnr.svc, dnr.svc_len + 4);
+@@ -1013,7 +1013,7 @@ static int parse_dnr_str(char *str, struct interface *iface)
+ 			memcpy(dnr.svc + len_off, &svc_val_len_be, sizeof(svc_val_len_be));
+ 			break;
+ 
+-		case DNR_SVC_PORT:
++		case DNR_SVC_PORT: ;
+ 			uint16_t port;
+ 
+ 			if (sscanf(svc_val_str, "%" SCNu16, &port) != 1) {
+@@ -1071,7 +1071,7 @@ static int parse_dnr_str(char *str, struct interface *iface)
+ 		}
+ 	}
+ 
+-done:
++done: ;
+ 	struct dnr_options *tmp;
+ 	tmp = realloc(iface->dnr, (iface->dnr_cnt + 1) * sizeof(dnr));
+ 	if (!tmp)
+diff --git a/src/dhcpv6-ia.c b/src/dhcpv6-ia.c
+index 7096d47..88f6270 100644
+--- a/src/dhcpv6-ia.c
++++ b/src/dhcpv6-ia.c
+@@ -1182,7 +1182,7 @@ ssize_t dhcpv6_ia_handle_IAs(uint8_t *buf, size_t buflen, struct interface *ifac
+ 			a = NULL;
+ 		}
+ 
+-proceed:
++proceed: ;
+ 		/* Generic message handling */
+ 		uint16_t status = DHCPV6_STATUS_OK;
+ 		bool assigned = false;
+diff --git a/src/odhcpd.c b/src/odhcpd.c
+index 9921e1b..e9cda3d 100644
+--- a/src/odhcpd.c
++++ b/src/odhcpd.c
+@@ -112,7 +112,7 @@ int main(int argc, char **argv)
+ 
+ 	while ((opt = getopt(argc, argv, "c:l:fuh")) != -1) {
+ 		switch (opt) {
+-		case 'c':
++		case 'c': ;
+ 			struct stat sb;
+ 			char *path;
+ 
+diff --git a/src/odhcpd.h b/src/odhcpd.h
+index 240383a..24b60e4 100644
+--- a/src/odhcpd.h
++++ b/src/odhcpd.h
+@@ -92,7 +92,7 @@ struct nl_sock;
+ extern struct config config;
+ extern struct sys_conf sys_conf;
+ 
+-void __iflog(int lvl, const char *fmt, ...);
++void __iflog(int lvl, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
+ #define debug(fmt, ...) __iflog(LOG_DEBUG, fmt __VA_OPT__(, ) __VA_ARGS__)
+ #define info(fmt, ...) __iflog(LOG_INFO, fmt __VA_OPT__(, ) __VA_ARGS__)
+ #define notice(fmt, ...) __iflog(LOG_NOTICE, fmt __VA_OPT__(, ) __VA_ARGS__)

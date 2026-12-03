@@ -10,7 +10,7 @@ DEPENDS = "libubox"
 
 SRC_URI = "git://git.openwrt.org/project/umbim.git;protocol=https;branch=master \
           "
-SRCREV = "184b707ddaa0acee84d02e0ffe599cb8b67782bd"
+SRCREV = "2939b7d019abc2be0b77eda95f66a28128cadafb"
 
 
 inherit cmake pkgconfig openwrt

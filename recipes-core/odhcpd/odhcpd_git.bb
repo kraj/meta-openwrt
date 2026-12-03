@@ -4,18 +4,19 @@
 SUMMARY = "OpenWrt DHCP/DHCPv6(-PD)/RA Server & Relay"
 HOMEPAGE = "http://git.openwrt.org/?p=project/odhcpd.git;a=summary"
 LICENSE = "GPL-2.0-only"
-LIC_FILES_CHKSUM = "file://src/odhcpd.c;beginline=1;endline=13;md5=b5b1da01ca7e1cdd0308c552dc0a1384"
+LIC_FILES_CHKSUM = "file://src/odhcpd.c;beginline=1;endline=13;md5=fd2368cea0d691aab0a9289bfa1fae3e"
 SECTION = "base"
 DEPENDS = "libubox ubus libnl-tiny uci"
 
 FILESEXTRAPATHS:prepend = "${THIDIR}/${PN}:"
 
 SRC_URI = "git://git.openwrt.org/project/odhcpd.git;protocol=https;branch=master;name=odhcpd \
+           file://0001-Fix-build-with-clang.patch \
           "
 
-SRCREV_odhcpd = "860ca900e41c5d0f98cc85e67b39977f6f2cb355"
+SRCREV_odhcpd = "5d7be43f8b9dec0eb47e245cfab81108bb131273"
 
-OF = "${S}/openwrt/package/network/services/odhcpd/files"
+OF = "${OPENWRT_BASEPATH}/package/network/services/odhcpd/files"
 
 inherit cmake pkgconfig openwrt openwrt-services openwrt-base-files
 

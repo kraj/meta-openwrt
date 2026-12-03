@@ -12,9 +12,9 @@ SRC_URI = "\
 	git://git.openwrt.org/project/rpcd.git;protocol=https;branch=master;name=rpcd; \
 	"
 
-SRCREV_rpcd = "82904bd4f92e5928d047db6396cc14ca2b07d89f"
+SRCREV_rpcd = "d99f703e4035d03fbcfbada3cb697db346c2b984"
 
-OR = "${S}/openwrt/package/system/rpcd/files"
+OR = "${OPENWRT_BASEPATH}/package/system/rpcd/files"
 
 inherit cmake pkgconfig openwrt-services openwrt openwrt-base-files
 
@@ -29,8 +29,7 @@ do_install:append() {
     mkdir -p ${D}${datadir}/rpcd/acl.d/
     install -Dm	0644 ${S}/unauthenticated.json ${D}${datadir}/rpcd/acl.d/
 
-    mkdir -p ${D}/sbin
-    ln -s /usr/sbin/rpcd ${D}/sbin/rpcd
+    openwrt_base_sbin_link /usr/sbin/rpcd
 }
 
 FILES:${PN}  += "${libdir}/*"

@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Khem Raj <raj.khem@gmail.com>
+Date: Wed, 2 Dec 2026 21:26:43 -0800
+Subject: [PATCH] usbmode: Drop the unused verbose counter
+
+'verbose' is incremented by -v but never read, which clang 23 reports as
+-Wunused-but-set-global and fails the -Werror build. Keep accepting -v
+for compatibility.
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <raj.khem@gmail.com>
+---
+ main.c | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/main.c b/main.c
+index 2f59495..8603c22 100644
+--- a/main.c
++++ b/main.c
+@@ -16,7 +16,6 @@ struct device {
+ 	struct blob_attr *data;
+ };
+ 
+-static int verbose = 0;
+ static const char *config_file = DEFAULT_CONFIG;
+ static struct blob_buf conf;
+ 
+@@ -315,7 +314,6 @@ int main(int argc, char **argv)
+ 			config_file = optarg;
+ 			break;
+ 		case 'v':
+-			verbose++;
+ 			break;
+ 		default:
+ 			return usage(argv[0]);

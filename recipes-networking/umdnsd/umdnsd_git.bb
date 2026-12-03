@@ -6,11 +6,11 @@ HOMEPAGE = "http://git.openwrt.org/?p=project/mdnsd.git;a=summary"
 LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://main.c;beginline=1;endline=12;md5=ce0be9da20a926574bf76c1285343bef"
 SECTION = "base"
-DEPENDS = "json-c libcap libubox ubus"
+DEPENDS = "json-c libcap libubox ubus udebug"
 
 SRC_URI = "git://git.openwrt.org/project/mdnsd.git;protocol=https;branch=master \
           "
-SRCREV = "78aa36b0e9808e801c527c6dc47320e593309522"
+SRCREV = "defe7ccfd20281b9ef4dfa45437813386a64f8ba"
 
 
 inherit cmake pkgconfig openwrt-services openwrt

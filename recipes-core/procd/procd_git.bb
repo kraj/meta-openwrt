@@ -19,10 +19,10 @@ SRC_URI = "git://git.openwrt.org/project/procd.git;protocol=https;branch=master 
            file://10_sysinfo \
            "
 
-SRCREV:pn-procd = "7a0096853594874d4c60266ec338ac23728017df"
+SRCREV:pn-procd = "58eb263d5abe03f8c1280bdfa65a3b052614215d"
 
-PD = "${S}/openwrt/package/system/procd/files"
-BF = "${S}/openwrt/package/base-files/files"
+PD = "${OPENWRT_BASEPATH}/package/system/procd/files"
+BF = "${OPENWRT_BASEPATH}/package/base-files/files"
 
 inherit cmake openwrt openwrt-services pkgconfig openwrt-base-files update-alternatives
 
@@ -77,13 +77,15 @@ do_install:append() {
           ${D}${base_sbindir}/hotplug-call
 
     # Make sure things are where they are expected to be
-    install -dm 0755 ${D}/sbin ${D}/lib
-    ln -s /usr/sbin/procd ${D}/sbin/procd
-    ln -s /usr/sbin/init ${D}/sbin/init
-    ln -s /usr/sbin/askfirst ${D}/sbin/askfirst
-    ln -s /usr/sbin/udevtrigger ${D}/sbin/udevtrigger
-    mv ${D}${libdir}/libsetlbf.so ${D}${base_libdir}/libsetlbf.so
-    rmdir ${D}/usr/lib
+    openwrt_base_sbin_link /usr/sbin/procd
+    openwrt_base_sbin_link /usr/sbin/init
+    openwrt_base_sbin_link /usr/sbin/askfirst
+    openwrt_base_sbin_link /usr/sbin/udevtrigger
+    if [ "${base_libdir}" != "${libdir}" ]; then
+        install -dm 0755 ${D}${base_libdir}
+        mv ${D}${libdir}/libsetlbf.so ${D}${base_libdir}/libsetlbf.so
+        rmdir ${D}${libdir}
+    fi
 }
 
 RDEPENDS:${PN} += "\

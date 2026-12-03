@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Golle <daniel@makrotopia.org>
+Date: Tue, 9 Jun 2026 01:47:37 +0100
+Subject: [PATCH 1/2] netifd: fix const-discard warnings in attr/devtype
+ parsing
+
+strchr()/strstr() on a const-qualified pointer yield const pointers
+which cannot be assigned to plain char *. In handler.c search via a
+writable alias of the same buffer slot (it needs to be writable anyway
+as we write the NUL terminator back through it); in system-linux.c the
+result is only read, so qualify the local as const.
+
+Upstream-Status: Backport [https://git.openwrt.org/?p=project/netifd.git;a=commit;h=abfaaac659292de7359f9367bcee6a9bfdc758c1]
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+Signed-off-by: Khem Raj <raj.khem@gmail.com>
+---
+ handler.c      | 7 ++++---
+ system-linux.c | 2 +-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/handler.c b/handler.c
+index 78fc9a0..59973fa 100644
+--- a/handler.c
++++ b/handler.c
+@@ -308,11 +308,12 @@ netifd_handler_parse_config(struct uci_blob_param_list *config, json_object *obj
+ 	str_cur = str_buf;
+ 	for (i = 0; i < config->n_params; i++) {
+ 		const char *name = attrs[i].name;
++		char *dest = str_cur;
+ 		char *delim;
+ 
+-		attrs[i].name = str_cur;
+-		str_cur += sprintf(str_cur, "%s", name) + 1;
+-		delim = strchr(attrs[i].name, ':');
++		attrs[i].name = dest;
++		str_cur += sprintf(dest, "%s", name) + 1;
++		delim = strchr(dest, ':');
+ 		if (delim) {
+ 			*delim = '\0';
+ 			validate[i] = ++delim;
+diff --git a/system-linux.c b/system-linux.c
+index 0160b30..60689d3 100644
+--- a/system-linux.c
++++ b/system-linux.c
+@@ -2857,7 +2857,7 @@ system_add_devtype(struct blob_buf *b, const char *ifname)
+ 		const char *line = strtok_r(buf, "\r\n", &context);
+ 
+ 		while (line != NULL) {
+-			char *index = strstr(line, info);
++			const char *index = strstr(line, info);
+ 
+ 			if (index != NULL) {
+ 				blobmsg_add_string(b, "devtype", index + strlen(info));

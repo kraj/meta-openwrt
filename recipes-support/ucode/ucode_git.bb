@@ -1,18 +1,16 @@
 LICENSE = "ISC"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=b42eb47dc3802282b0d1be1bc8f5336c \
-                    file://debian/copyright;md5=1675ccb2fa4c1fba3c778fd07a40b472"
+                    file://debian/copyright;md5=9cccc7e1ed4e7a7ba0cec808019555f7"
 
-SRC_URI = "git://github.com/jow-/ucode.git;protocol=https;branch=master \
-           file://0001-compiler-lib-fix-const-string-pointers.patch \
-           "
+SRC_URI = "git://github.com/jow-/ucode.git;protocol=https;branch=master"
 
 # Modify these as desired
 PV = "1.0+git"
-SRCREV = "344fa9e69da43ecdc4d8f7768d85d42639352405"
+SRCREV = "b885dd0fe1e974551fb1233ca5f3aa74d80b74d9"
 PROVIDES = "ucode"
 
 
-DEPENDS = "json-c"
+DEPENDS = "json-c libubox ubus uci"
 
 inherit cmake pkgconfig python3native
 
@@ -24,8 +22,12 @@ EXTRA_OECMAKE = "\
 	-DRESOLV_SUPPORT=OFF \
 	-DRTNL_SUPPORT=OFF \
 	-DSTRUCT_SUPPORT=ON \
-	-DUBUS_SUPPORT=OFF \
-	-DUCI_SUPPORT=OFF \
-	-DULOOP_SUPPORT=OFF \
+	-DUBUS_SUPPORT=ON \
+	-DUCI_SUPPORT=ON \
+	-DULOOP_SUPPORT=ON \
 	"
+
+PACKAGECONFIG ??= "zlib"
+PACKAGECONFIG[digest] = "-DDIGEST_SUPPORT=ON,-DDIGEST_SUPPORT=OFF,libmd"
+PACKAGECONFIG[zlib] = "-DZLIB_SUPPORT=ON,-DZLIB_SUPPORT=OFF,zlib"
 

@@ -39,7 +39,7 @@ SRC_URI = "\
           file://fix-libdir.patch \
           "
 
-SRCREV = "d2223ef9da7172a84d1508733dc58840e1381e3c"
+SRCREV = "ff13b89e82e64cdd7853419504e51ec0c7e487e0"
 PV = "2.0.0+git"
 
 

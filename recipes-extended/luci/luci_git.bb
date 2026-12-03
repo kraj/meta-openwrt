@@ -26,3 +26,19 @@ OECMAKE_C_FLAGS += "-I${STAGING_INCDIR}/libnl3 -DDESTDIR=${D}"
 
 
 FILES:${PN} += "/www ${base_libdir} /usr/share /usr/libexec"
+
+# The LuCI install rules put files in /sbin and /lib, and prefix = "" makes
+# ${base_sbindir} and ${base_libdir} point there too; follow usrmerge
+do_install:append() {
+    if ${@bb.utils.contains('DISTRO_FEATURES', 'usrmerge', 'true', 'false', d)}; then
+        for dir in sbin lib; do
+            if [ -d ${D}/$dir ]; then
+                install -d ${D}/usr/$dir
+                cp -dR --preserve=mode,links ${D}/$dir/. ${D}/usr/$dir/
+                rm -rf ${D}/$dir
+            fi
+        done
+    fi
+}
+
+FILES:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'usrmerge', '/usr/sbin /usr/lib/upgrade', '', d)}"

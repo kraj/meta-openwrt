@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
 SECTION = "base"
 DEPENDS += "uci lua5.1 ubus"
 
-SRCREV = "4a43b0d40ba50a21de1d47e7bf0f759be9cf646a"
+SRCREV = "66bdd1a071895d91babc9b9228bb84626bbce226"
 
 inherit openwrt
 

@@ -6,12 +6,15 @@ HOMEPAGE = "http://git.openwrt.org/?p=project/uclient.git;a=summary"
 LICENSE = "0BSD"
 LIC_FILES_CHKSUM = "file://uclient-backend.h;beginline=1;endline=17;md5=b96bb2c7c7edb5a7cff262e23626e382"
 SECTION = "base"
-DEPENDS = "libubox ustream-ssl"
+DEPENDS = "libubox ucode ustream-ssl"
 
 SRC_URI = "git://git.openwrt.org/project/uclient.git;protocol=https;branch=master \
           "
 
-SRCREV = "6a6011df3429ffa5958d12b1327eeda4fd9daa47"
+SRCREV = "daad21fa2c17cae54d37149bf27bb3dd78e50a3f"
 
 
 inherit cmake pkgconfig openwrt
+
+# ucode module
+FILES:${PN} += "${libdir}/ucode"

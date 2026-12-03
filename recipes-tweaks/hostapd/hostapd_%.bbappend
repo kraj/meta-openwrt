@@ -9,16 +9,14 @@ SRCREV_openwrt = "${OPENWRT_SRCREV}"
 inherit openwrt openwrt-base-files
 
 do_install:append() {
-    install -d ${D}${base_libdir}/netifd
-    install -d ${D}${base_libdir}/netifd/wireless
-    install -d ${D}${base_libdir}/wifi
-
-    install -m 0755 ${UNPACKDIR}/openwrt/package/kernel/mac80211/files/lib/wifi/mac80211.sh ${D}${base_libdir}/wifi/mac80211.sh
-    install -m 0755 ${UNPACKDIR}/openwrt/package/kernel/mac80211/files/lib/netifd/wireless/mac80211.sh ${D}${base_libdir}/netifd/wireless/mac80211.sh
+    WS=${OPENWRT_BASEPATH}/package/network/config/wifi-scripts/files/lib
+    install -Dm 0644 $WS/netifd/hostapd.sh ${D}${base_libdir}/netifd/hostapd.sh
+    install -Dm 0755 $WS/netifd/wireless/mac80211.sh ${D}${base_libdir}/netifd/wireless/mac80211.sh
+    install -Dm 0644 $WS/wifi/mac80211.uc ${D}${base_libdir}/wifi/mac80211.uc
 }
 
 FILES:${PN} += "\
                ${base_libdir}/netifd/hostapd.sh \
-               ${base_libdir}/wifi/mac80211.sh \
+               ${base_libdir}/wifi/mac80211.uc \
                ${base_libdir}/netifd/wireless/mac80211.sh \
 "

@@ -1,0 +1,124 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Khem Raj <raj.khem@gmail.com>
+Date: Wed, 2 Dec 2026 21:26:43 -0800
+Subject: [PATCH] Fix build with clang
+
+-Wimplicit-fallthrough=5, -Wshadow=local and -Wno-shadow=compatible-local
+are GCC-only spellings; clang rejects them under -Werror. Use them with
+GCC only and plain -Wimplicit-fallthrough otherwise.
+
+A declaration right after a case label is a C23 extension that clang
+warns about in C11 mode; add a null statement after those labels.
+
+Add the printf format attribute to __iflog() so clang's
+-Wmissing-format-attribute is satisfied and its callers get format
+checking.
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <raj.khem@gmail.com>
+---
+ CMakeLists.txt | 11 ++++++++---
+ src/dhcpv6.c   | 10 +++++-----
+ src/odhcp6c.h  |  2 +-
+ src/ra.c       |  2 +-
+ 4 files changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 57f5d2e..0ce0955 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -26,11 +26,16 @@ target_compile_options(${PROJECT_NAME} PRIVATE -Werror=implicit-function-declara
+ target_compile_options(${PROJECT_NAME} PRIVATE -Wformat)
+ target_compile_options(${PROJECT_NAME} PRIVATE -Werror=format-security)
+ target_compile_options(${PROJECT_NAME} PRIVATE -Werror=format-nonliteral)
+-target_compile_options(${PROJECT_NAME} PRIVATE -Wimplicit-fallthrough=5)
+-target_compile_options(${PROJECT_NAME} PRIVATE -Wno-shadow=compatible-local)
+ target_compile_options(${PROJECT_NAME} PRIVATE -Wno-unused-parameter)
+ target_compile_options(${PROJECT_NAME} PRIVATE -Wmissing-declarations)
+-target_compile_options(${PROJECT_NAME} PRIVATE -Wshadow=local)
++# The level and shadow variants of these warnings are GCC-only
++if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
++  target_compile_options(${PROJECT_NAME} PRIVATE -Wimplicit-fallthrough=5)
++  target_compile_options(${PROJECT_NAME} PRIVATE -Wno-shadow=compatible-local)
++  target_compile_options(${PROJECT_NAME} PRIVATE -Wshadow=local)
++else()
++  target_compile_options(${PROJECT_NAME} PRIVATE -Wimplicit-fallthrough)
++endif()
+ 
+ 
+ # Libraries
+diff --git a/src/dhcpv6.c b/src/dhcpv6.c
+index 1350a16..9672cde 100644
+--- a/src/dhcpv6.c
++++ b/src/dhcpv6.c
+@@ -1129,7 +1129,7 @@ static bool dhcpv6_response_is_valid(const void *buf, ssize_t len,
+ 				serverid_ok = true;
+ 			break;
+ 
+-		case DHCPV6_OPT_AUTH:
++		case DHCPV6_OPT_AUTH: ;
+ 			struct dhcpv6_auth *r = (void*)&odata[-DHCPV6_OPT_HDR_SIZE];
+ 			if (auth_present) {
+ 				options_valid = false;
+@@ -1567,7 +1567,7 @@ static int dhcpv6_handle_reply(enum dhcpv6_msg orig, _o_unused const int rc,
+ 					odhcp6c_add_state(STATE_SNTP_IP, odata, olen);
+ 				break;
+ 
+-			case DHCPV6_OPT_NTP_SERVER:
++			case DHCPV6_OPT_NTP_SERVER: ;
+ 				uint16_t stype, slen;
+ 				uint8_t *sdata;
+ 				// Test status and bail if error
+@@ -1594,7 +1594,7 @@ static int dhcpv6_handle_reply(enum dhcpv6_msg orig, _o_unused const int rc,
+ 					refresh = ntohl_unaligned(odata);
+ 				break;
+ 
+-			case DHCPV6_OPT_AUTH:
++			case DHCPV6_OPT_AUTH: ;
+ 				struct dhcpv6_auth *r = (void*)&odata[-DHCPV6_OPT_HDR_SIZE];
+ 				if (auth_protocol == AUTH_PROT_RKAP && olen == 28) {
+ 					struct dhcpv6_auth_reconfigure *rkap = (void*)r->data;
+@@ -1633,7 +1633,7 @@ static int dhcpv6_handle_reply(enum dhcpv6_msg orig, _o_unused const int rc,
+ 				odhcp6c_add_state(STATE_S46_MAPT, odata, olen);
+ 				break;
+ 
+-			case DHCPV6_OPT_S46_CONT_MAPE:
++			case DHCPV6_OPT_S46_CONT_MAPE: ;
+ 				size_t mape_len;
+ 				odhcp6c_get_state(STATE_S46_MAPE, &mape_len);
+ 				if (mape_len == 0)
+@@ -1644,7 +1644,7 @@ static int dhcpv6_handle_reply(enum dhcpv6_msg orig, _o_unused const int rc,
+ 				odhcp6c_add_state(STATE_S46_LW, odata, olen);
+ 				break;
+ 
+-			case DHCPV6_OPT_CAPTIVE_PORTAL: /* RFC8910 §2.2 */
++			case DHCPV6_OPT_CAPTIVE_PORTAL: ; /* RFC8910 §2.2 */
+ 				size_t ref_len = sizeof(URN_IETF_CAPT_PORT_UNRESTR) - 1;
+ 				/* RFC8910 §2:
+ 				 * Networks with no captive portals may explicitly indicate this
+diff --git a/src/odhcp6c.h b/src/odhcp6c.h
+index cd53321..b2b6a57 100644
+--- a/src/odhcp6c.h
++++ b/src/odhcp6c.h
+@@ -39,7 +39,7 @@
+ 
+ #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
+ 
+-void __iflog(int lvl, const char *fmt, ...);
++void __iflog(int lvl, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
+ #define debug(fmt, ...) __iflog(LOG_DEBUG, fmt __VA_OPT__(, ) __VA_ARGS__)
+ #define info(fmt, ...) __iflog(LOG_INFO, fmt __VA_OPT__(, ) __VA_ARGS__)
+ #define notice(fmt, ...) __iflog(LOG_NOTICE, fmt __VA_OPT__(, ) __VA_ARGS__)
+diff --git a/src/ra.c b/src/ra.c
+index a41d43a..2bce6be 100644
+--- a/src/ra.c
++++ b/src/ra.c
+@@ -593,7 +593,7 @@ bool ra_process(void)
+ 		// Evaluate options
+ 		icmpv6_for_each_option(opt, &adv[1], &buf[len]) {
+ 			switch(opt->type) {
+-			case ND_OPT_MTU:
++			case ND_OPT_MTU: ;
+ 				uint32_t *mtu = (uint32_t*)&opt->data[2];
+ 				changed |= ra_set_mtu(ntohl(*mtu));
+ 				break;

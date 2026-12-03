@@ -115,7 +115,7 @@ Upstream-Status: Inappropriate [oe specific]
 +PROJECT(luci-base C)
 +
 +ADD_CUSTOM_COMMAND(OUTPUT lemon
-+		   COMMAND gcc -o ${CMAKE_BINARY_DIR}/lemon ${PROJECT_SOURCE_DIR}/src/contrib/lemon.c)
++		   COMMAND gcc -std=gnu17 -o ${CMAKE_BINARY_DIR}/lemon ${PROJECT_SOURCE_DIR}/src/contrib/lemon.c)
 +
 +ADD_CUSTOM_COMMAND(OUTPUT plural_formula
 +		   COMMAND cd ${PROJECT_SOURCE_DIR}/src && ${CMAKE_BINARY_DIR}/lemon -q T=${PROJECT_SOURCE_DIR}/src/contrib/lempar.c plural_formula.y && cd -

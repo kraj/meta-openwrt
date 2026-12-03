@@ -6,14 +6,14 @@
 DESCRIPTION = "Networking extension library for Lua"
 HOMEPAGE = "https://github.com/diegonehab/luasocket"
 LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=ab6706baf6d39a6b0fa2613a3b0831e7"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=d5850c0e7e7928460cd638a38f062263"
 
 DEPENDS += "lua5.1-native lua5.1"
 
-SRC_URI = "git://github.com/diegonehab/luasocket.git;protocol=https;branch=master \
+SRC_URI = "git://github.com/lunarmodules/luasocket.git;protocol=https;branch=master \
           "
 
-SRCREV = "5b18e475f38fcf28429b1cc4b17baee3b9793a62"
+SRCREV = "95b7efa9da506ef968c1347edf3fc56370f0deed"
 
 
 inherit openwrt

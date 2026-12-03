@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Felix Fietkau <nbd@nbd.name>
+Date: Sat, 4 Jul 2026 14:36:56 +0200
+Subject: [PATCH 2/2] device: remove unused __devlock counter
+
+The __devlock counter was a recursion guard for deferring device frees.
+Since the free-unused path was reworked to defer via a uloop timeout, the
+counter is no longer read anywhere, only incremented and decremented.
+Remove the dead variable and its remaining write sites.
+
+Backported with the context in device_replace() adjusted.
+
+Upstream-Status: Backport [https://git.openwrt.org/?p=project/netifd.git;a=commit;h=844c0fe78eed5674aad8cde73a9b71e28e43a239]
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+Signed-off-by: Khem Raj <raj.khem@gmail.com>
+---
+ device.c | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/device.c b/device.c
+index 174d115..523841a 100644
+--- a/device.c
++++ b/device.c
+@@ -83,8 +83,6 @@ const struct uci_blob_param_list device_attr_list = {
+ 	.params = dev_attrs,
+ };
+ 
+-static int __devlock = 0;
+-
+ int device_type_add(struct device_type *devtype)
+ {
+ 	if (device_type_get(devtype->name)) {
+@@ -1086,7 +1084,6 @@ void device_add_user(struct device_user *dep, struct device *dev)
+ static void
+ device_free(struct device *dev)
+ {
+-	__devlock++;
+ 	free(dev->auth_vlans);
+ 	free(dev->config);
+ 	device_cleanup(dev);
+@@ -1094,7 +1091,6 @@ device_free(struct device *dev)
+ 	free(dev->config_auth_vlans);
+ 	free(dev->extra_vlan);
+ 	dev->type->free(dev);
+-	__devlock--;
+ }
+ 
+ static void
+@@ -1235,7 +1231,6 @@ device_replace(struct device *dev, struct device *odev)
+ {
+ 	struct device_user *dep;
+ 
+-	__devlock++;
+ 	if (odev->present)
+ 		device_set_present(odev, false);
+ 
+@@ -1248,7 +1243,6 @@ device_replace(struct device *dev, struct device *odev)
+ 		safe_list_del(&dep->list);
+ 		__device_add_user(dep, dev);
+ 	}
+-	__devlock--;
+ 
+ 	device_free(odev);
+ }

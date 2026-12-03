@@ -11,7 +11,7 @@ DEPENDS = "libubox ubus"
 SRC_URI = "git://git.openwrt.org/project/ugps.git;protocol=https;branch=master \
           "
 
-SRCREV = "511a5b3c84fa715ef0305cf26c98619c12a4867a"
+SRCREV = "9a351d4111138aa13f957fa82cec818812e7b0ea"
 
 
 inherit cmake pkgconfig openwrt

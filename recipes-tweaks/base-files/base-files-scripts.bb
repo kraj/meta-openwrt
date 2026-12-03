@@ -10,7 +10,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=a8db84c7a073d2878849eee8eb0f5daa"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}-scripts:"
 
-SRC_URI += "git://github.com/openwrt/openwrt.git;protocol=https;branch=openwrt-22.03 \
+SRC_URI += "git://github.com/openwrt/openwrt.git;protocol=https;branch=openwrt-25.12 \
            "
 
 SRCREV = "${OPENWRT_SRCREV}"
@@ -28,31 +28,31 @@ PACKAGES = "\
 do_install:append () {
     mkdir -p ${D}${sysconfdir}/config
 
-    install -Dm 0644 ${SC}/lib/functions.sh ${D}/lib/functions.sh
-    install -Dm 0644 ${SC}/lib/functions/uci-defaults.sh ${D}/lib/functions/uci-defaults.sh
-    install -Dm 0644 ${SC}/lib/functions/system.sh ${D}/lib/functions/system.sh
-    install -Dm 0755 ${SC}/bin/ipcalc.sh ${D}/bin/ipcalc.sh
-    install -Dm 0644 ${SC}/etc/sysupgrade.conf ${D}/etc/sysupgrade.conf
-    install -Dm 0755 ${SC}/sbin/sysupgrade ${D}/sbin/sysupgrade
-    install -Dm 0755 ${SC}/sbin/firstboot ${D}/sbin/firstboot
+    install -Dm 0644 ${SC}/lib/functions.sh ${D}${nonarch_base_libdir}/functions.sh
+    install -Dm 0644 ${SC}/lib/functions/uci-defaults.sh ${D}${nonarch_base_libdir}/functions/uci-defaults.sh
+    install -Dm 0644 ${SC}/lib/functions/system.sh ${D}${nonarch_base_libdir}/functions/system.sh
+    install -Dm 0755 ${SC}/bin/ipcalc.sh ${D}${base_bindir}/ipcalc.sh
+    install -Dm 0644 ${SC}/etc/sysupgrade.conf ${D}${sysconfdir}/sysupgrade.conf
+    install -Dm 0755 ${SC}/sbin/sysupgrade ${D}${base_sbindir}/sysupgrade
+    install -Dm 0755 ${SC}/sbin/firstboot ${D}${base_sbindir}/firstboot
 
-    install -dm 0755 ${D}/lib
-    cp -dR --preserve=mode,links ${SC}/lib/upgrade ${D}/lib
+    install -dm 0755 ${D}${nonarch_base_libdir}
+    cp -dR --preserve=mode,links ${SC}/lib/upgrade ${D}${nonarch_base_libdir}
 }
 
 FILES:${PN}-openwrt = "\
-                      /lib/functions.sh \
-                      /lib/functions/uci-defaults.sh \
-                      /lib/functions/system.sh \
-                      /bin/ipcalc.sh \
+                      ${nonarch_base_libdir}/functions.sh \
+                      ${nonarch_base_libdir}/functions/uci-defaults.sh \
+                      ${nonarch_base_libdir}/functions/system.sh \
+                      ${base_bindir}/ipcalc.sh \
                       ${sysconfdir}/config \
                       "
 
 FILES:${PN}-sysupgrade = "\
-                         /etc/sysupgrade.conf \
-                         /sbin/sysupgrade \
-                         /lib/upgrade/* \
-                         /sbin/firstboot \
+                         ${sysconfdir}/sysupgrade.conf \
+                         ${base_sbindir}/sysupgrade \
+                         ${nonarch_base_libdir}/upgrade/* \
+                         ${base_sbindir}/firstboot \
                          "
 
 CONFFILES:${PN}-openwrt += "\
@@ -60,7 +60,7 @@ CONFFILES:${PN}-openwrt += "\
                            "
 
 CONFFILES:${PN}-sysupgrade += "\
-                              ${sysconfdir]/sysupgrade.conf \
+                              ${sysconfdir}/sysupgrade.conf \
                               "
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"

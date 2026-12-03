@@ -84,12 +84,22 @@ do_install:append () {
 
         # For netifd package
         rm -f ${STMP}/lib/functions/network.sh
-        rm -f ${STMP}/sbin/wifi
         rm -f ${STMP}/etc/uci-defaults/12_network-generate-ula
+        rm -f ${STMP}/etc/uci-defaults/14_network-generate-duid
 
-        # Not applicable to OE flavour
+        # From OE os-release
+        rm -f ${STMP}/etc/os-release
+        rm -f ${STMP}/usr/lib/os-release
+        rmdir ${STMP}/usr/lib
+
+        # Not applicable to OE flavour: migrations of older OpenWrt configs,
+        # board.json credentials and the apk package manager
         rm -f ${STMP}/etc/uci-defaults/10_migrate-shadow
         rm -f ${STMP}/etc/uci-defaults/11_migrate-sysctl
+        rm -f ${STMP}/etc/uci-defaults/11_network-migrate-bridges
+        rm -f ${STMP}/etc/uci-defaults/15_migrate-time-zonename
+        rm -f ${STMP}/etc/uci-defaults/50-root-passwd
+        rm -f ${STMP}/etc/profile.d/apk-cheatsheet.sh
 
         # These depend on mechanisms not in OE build process
         rm -f ${STMP}/etc/openwrt_version
@@ -116,6 +126,17 @@ do_install:append () {
           rm -f ${D}${sysconfdir}/fstab
           rm -f ${D}${sysconfdir}/mtab
         fi
+
+        # OpenWrt installs to /bin, /sbin and /lib; move them for usrmerge
+        for m in bin:${base_bindir} sbin:${base_sbindir} lib:${nonarch_base_libdir}; do
+            src=${STMP}/${m%%:*}
+            dst=${STMP}${m#*:}
+            if [ -d $src ] && [ "$src" != "$dst" ]; then
+                mkdir -p $dst
+                cp -dR --preserve=mode,links $src/. $dst/
+                rm -rf $src
+            fi
+        done
 
         # Copy what is applicable to rootfs
         cp -dR --preserve=mode,links ${STMP}/* ${D}

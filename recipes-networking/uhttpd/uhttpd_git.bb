@@ -13,7 +13,7 @@ SRC_URI = "\
           file://0100-fix-wrong-binaries-found-due-to-inconsistent-path.patch \
 	  "
 
-SRCREV = "e3395cd90bed9b7b9fc319e79528fedcc0d947fe"
+SRCREV = "93b05e0b65d91c23c5aa8fdde378df1f174ec71d"
 
 inherit cmake pkgconfig openwrt-services openwrt openwrt-base-files
 
@@ -24,9 +24,9 @@ CFLAGS += "-D_DEFAULT_SOURCE"
 EXTRA_OECMAKE = "-DTLS_SUPPORT=ON -DLUA_SUPPORT=ON -DUBUS_SUPPORT=ON"
 
 do_install:append() {
-    install -Dm 0755 ${S}/openwrt/package/network/services/uhttpd/files/uhttpd.init ${D}${sysconfdir}/init.d/uhttpd
-    install -Dm 0644 ${S}/openwrt/package/network/services/uhttpd/files/uhttpd.config ${D}${sysconfdir}/config/uhttpd
-    install -Dm 0644 ${S}/openwrt/package/network/services/uhttpd/files/ubus.default ${D}${sysconfdir}/uci-defaults/00_uhttpd_ubus
+    install -Dm 0755 ${OPENWRT_BASEPATH}/package/network/services/uhttpd/files/uhttpd.init ${D}${sysconfdir}/init.d/uhttpd
+    install -Dm 0644 ${OPENWRT_BASEPATH}/package/network/services/uhttpd/files/uhttpd.config ${D}${sysconfdir}/config/uhttpd
+    install -Dm 0644 ${OPENWRT_BASEPATH}/package/network/services/uhttpd/files/ubus.default ${D}${sysconfdir}/uci-defaults/00_uhttpd_ubus
     install -dm 0755 ${D}/usr/sbin
     ln -s /usr/bin/uhttpd ${D}/usr/sbin/uhttpd
     install -dm 0755 ${D}/www

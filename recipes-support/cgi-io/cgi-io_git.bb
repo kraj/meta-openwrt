@@ -17,7 +17,7 @@ SRC_URI = "git://git.openwrt.org/project/cgi-io.git;protocol=https;branch=master
 
 # Modify these as desired
 PV = "1.0+git"
-SRCREV = "901b0f0463c9d16a8cf5b9ed37118d8484bc9176"
+SRCREV = "31cb3c89f02d918d7f17bf62a80c852fc38a1ca1"
 PROVIDES = "cgi-io"
 DEPENDS = "libubox ubus"
 RDEPENDS:${PN} = "libubox ubus"

@@ -14,30 +14,22 @@ Signed-of-by: Daniel F. Dickinson <cshored@thecshore.com>
 
 Upstream-Status: Pending
 
-Index: git/CMakeLists.txt
-===================================================================
---- git.orig/CMakeLists.txt
-+++ git/CMakeLists.txt
-@@ -1,4 +1,4 @@
--cmake_minimum_required(VERSION 2.6)
-+cmake_minimum_required(VERSION 3.0)
- 
- PROJECT(jsonpath C)
- ADD_DEFINITIONS(-Os -Wall -Werror --std=gnu99 -Wmissing-declarations -Wno-error=unused-variable -ffunction-sections -D_GNU_SOURCE)
-@@ -21,17 +21,11 @@ IF(JSONC_FOUND)
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -19,17 +19,11 @@
  ENDIF()
  
  ADD_CUSTOM_COMMAND(
 -  OUTPUT contrib/lemon
 -  DEPENDS contrib/lemon.c contrib/lempar.c
--  COMMAND gcc -o contrib/lemon contrib/lemon.c
+-  COMMAND gcc -std=gnu17 -o contrib/lemon contrib/lemon.c
 -  COMMENT "Generating lemon parser generator"
 -)
 -
 -ADD_CUSTOM_COMMAND(
    OUTPUT parser.c
 -  DEPENDS parser.y contrib/lemon
-+  COMMAND gcc -o contrib/lemon contrib/lemon.c
++  COMMAND gcc -std=gnu17 -o contrib/lemon contrib/lemon.c
    COMMAND ./contrib/lemon parser.y
 -  COMMENT "Generating parser.c"
 +  DEPENDS contrib/lemon.c contrib/lempar.c parser.y
