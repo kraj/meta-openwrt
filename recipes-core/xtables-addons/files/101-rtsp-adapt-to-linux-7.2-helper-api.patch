@@ -1,0 +1,65 @@
+From: Khem Raj <raj.khem@gmail.com>
+Subject: [PATCH] rtsp: Adapt to the Linux 7.2 conntrack helper API
+
+Since Linux 7.2, struct nf_conntrack_helper embeds its expectation
+policies in an array, and nf_conntrack_helper_register() registers a
+copy of the helper and returns it through a second argument, which is
+what nf_conntrack_helper_unregister() must be given. Fill in the
+embedded policy and keep the registered copies for unregistration.
+
+Applies on top of 100-add-rtsp-conntrack.patch.
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <raj.khem@gmail.com>
+---
+--- a/extensions/rtsp/nf_conntrack_rtsp.c
++++ b/extensions/rtsp/nf_conntrack_rtsp.c
+@@ -676,6 +676,10 @@ static int help(struct sk_buff *skb, unsigned int protoff,
+ }
+ 
+ static struct nf_conntrack_helper rtsp_helpers[MAX_PORTS];
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7,2,0)
++/* Since 7.2 the core registers a copy of each helper */
++static struct nf_conntrack_helper *rtsp_registered[MAX_PORTS];
++#endif
+ static char rtsp_names[MAX_PORTS][10];
+ 
+ /* This function is intentionally _NOT_ defined as __exit */
+@@ -685,7 +689,13 @@ fini(void)
+ 	int i;
+ 	for (i = 0; i < num_ports; i++) {
+ 		pr_debug("unregistering port %d\n", ports[i]);
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7,2,0)
++		if (rtsp_registered[i])
++			nf_conntrack_helper_unregister(rtsp_registered[i]);
++		rtsp_registered[i] = NULL;
++#else
+ 		nf_conntrack_helper_unregister(&rtsp_helpers[i]);
++#endif
+ 	}
+ 	kfree(rtsp_buffer);
+ }
+@@ -723,7 +733,11 @@ init(void)
+ 		hlpr->tuple.src.l3num = AF_INET;
+ 		hlpr->tuple.src.u.tcp.port = htons(ports[i]);
+ 		hlpr->tuple.dst.protonum = IPPROTO_TCP;
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7,2,0)
++		hlpr->expect_policy[0] = rtsp_exp_policy;
++#else
+ 		hlpr->expect_policy = &rtsp_exp_policy;
++#endif
+ 		hlpr->me = THIS_MODULE;
+ 		hlpr->help = help;
+ 
+@@ -743,7 +757,11 @@ init(void)
+ #endif
+ 		pr_debug("port #%d: %d\n", i, ports[i]);
+ 
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7,2,0)
++		ret = nf_conntrack_helper_register(hlpr, &rtsp_registered[i]);
++#else
+ 		ret = nf_conntrack_helper_register(hlpr);
++#endif
+ 
+ 		if (ret) {
+ 			printk("nf_conntrack_rtsp: ERROR registering port %d\n", ports[i]);

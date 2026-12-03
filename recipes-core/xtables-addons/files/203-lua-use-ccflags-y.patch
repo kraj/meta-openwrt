@@ -1,0 +1,38 @@
+From: Khem Raj <raj.khem@gmail.com>
+Subject: [PATCH] LUA: Use ccflags-y instead of EXTRA_CFLAGS
+
+Current kernels no longer honour the long-deprecated EXTRA_CFLAGS in
+Kbuild files, so the Lua include paths were not passed and the build
+failed with "stdlib.h: No such file or directory". Use ccflags-y.
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <raj.khem@gmail.com>
+---
+--- a/extensions/LUA/Kbuild
++++ b/extensions/LUA/Kbuild
+@@ -1,11 +1,11 @@
+ # -*- Makefile -*-
+ 
+ # Adding debug options
+-EXTRA_CFLAGS += -DDEBUG
++ccflags-y += -DDEBUG
+ 
+ obj-m += xt_LUA.o
+ 
+-EXTRA_CFLAGS += -I$(src)/prot_buf_new
++ccflags-y += -I$(src)/prot_buf_new
+ xt_LUA-y += xt_LUA_target.o \
+ 
+ xt_LUA-y += nf_lua.o \
+@@ -23,9 +23,9 @@
+ 
+ 
+ # Enable <stddef.h> <stdarg.h>
+-EXTRA_CFLAGS += -isystem $(shell $(CC) -print-file-name=include)
++ccflags-y += -isystem $(shell $(CC) -print-file-name=include)
+ # Adding Lua Support
+-EXTRA_CFLAGS += -I$(src)/lua -I$(src)/lua/include 
++ccflags-y += -I$(src)/lua -I$(src)/lua/include 
+ xt_LUA-y += lua/lapi.o \
+ 			lua/lbaselib.o \
+ 			lua/lcode.o \
