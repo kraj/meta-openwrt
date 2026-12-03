@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Khem Raj <khem.raj@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 21:58:12 -0800
+Subject: [PATCH] luci-base: Pass -lcrypt after the objects when linking
+ core.so
+
+core.so uses crypt(), but the link line names -lcrypt before the
+object files. With -Wl,--as-needed, the linker drops libcrypt before
+it sees the reference, so core.so is built without a DT_NEEDED entry
+for it and loading the module fails at runtime with an unresolved
+crypt symbol. List the library after the objects.
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ modules/luci-base/src/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/modules/luci-base/src/Makefile b/modules/luci-base/src/Makefile
+index 8ac8246..ed14084 100644
+--- a/modules/luci-base/src/Makefile
++++ b/modules/luci-base/src/Makefile
+@@ -10,7 +10,7 @@ lib/plural_formula.c: lib/plural_formula.y contrib/lemon
+ lib/lmo.c: lib/plural_formula.c
+ 
+ core.so: lib/luci.o lib/lmo.o lib/plural_formula.o
+-	$(CC) $(LDFLAGS) -shared -lcrypt -o $@ $^
++	$(CC) $(LDFLAGS) -shared -o $@ $^ -lcrypt
+ 
+ version.uc:
+ 	echo "export const revision = '$(LUCI_VERSION)', branch = '$(LUCI_GITBRANCH)';" > $@

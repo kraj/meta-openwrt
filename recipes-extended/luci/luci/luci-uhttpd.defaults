@@ -1,0 +1,17 @@
+#!/bin/sh
+# Serve /cgi-bin/luci with the ucode runtime of luci-base
+
+[ -f /etc/config/uhttpd ] || exit 0
+
+if ! uci -q get uhttpd.main.ucode_prefix | grep -sq /cgi-bin/luci; then
+	uci add_list uhttpd.main.ucode_prefix='/cgi-bin/luci=/usr/share/ucode/luci/uhttpd.uc'
+fi
+
+# The default config still maps /cgi-bin/luci to the Lua runtime, which
+# luci-base no longer ships; drop that mapping unless it is installed
+if [ ! -f /usr/lib/lua/luci/sgi/uhttpd.lua ]; then
+	uci -q del_list uhttpd.main.lua_prefix='/cgi-bin/luci=/usr/lib/lua/luci/sgi/uhttpd.lua'
+fi
+
+uci commit uhttpd
+exit 0
