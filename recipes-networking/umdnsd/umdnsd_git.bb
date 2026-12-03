@@ -12,7 +12,6 @@ SRC_URI = "git://git.openwrt.org/project/mdnsd.git;protocol=https;branch=master 
           "
 SRCREV = "78aa36b0e9808e801c527c6dc47320e593309522"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt-services openwrt
 

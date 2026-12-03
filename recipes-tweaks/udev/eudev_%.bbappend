@@ -9,7 +9,7 @@ SRC_URI += "file://udev.procd"
 do_install:append() {
     install -d ${D}${sysconfdir}/init.d
 
-    install -m 0755 ${WORKDIR}/udev.procd ${D}${sysconfdir}/init.d/udev
+    install -m 0755 ${UNPACKDIR}/udev.procd ${D}${sysconfdir}/init.d/udev
 
     mkdir -p ${D}${sysconfdir}/rc.d
     ln -s ../init.d/udev ${D}${sysconfdir}/rc.d/S05udev

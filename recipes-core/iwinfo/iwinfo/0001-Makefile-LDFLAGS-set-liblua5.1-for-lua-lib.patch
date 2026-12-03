@@ -3,6 +3,8 @@ From: Kas User <kas@example.com>
 Date: Tue, 4 Oct 2022 22:42:46 +0300
 Subject: [PATCH] Makefile-LDFLAGS-set-liblua5.1-for-lua-lib
 
+Upstream-Status: Inappropriate [oe specific]
+
 ---
  Makefile | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

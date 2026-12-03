@@ -21,7 +21,6 @@ SRC_URI = "git://git.openwrt.org/project/procd.git;protocol=https;branch=master 
 
 SRCREV:pn-procd = "7a0096853594874d4c60266ec338ac23728017df"
 
-S = "${WORKDIR}/git"
 PD = "${S}/openwrt/package/system/procd/files"
 BF = "${S}/openwrt/package/base-files/files"
 
@@ -37,12 +36,12 @@ do_install:append() {
     install -Dm 0755 ${BF}/etc/diag.sh ${D}${sysconfdir}/diag.sh
     install -Dm 0644 ${BF}/lib/functions/preinit.sh ${D}${base_libdir}/functions/preinit.sh
     install -Dm 0644 ${BF}/rom/note ${D}/rom/note
-    install -Dm 0544 ${WORKDIR}/banner.failsafe ${D}${sysconfdir}/banner.failsafe
+    install -Dm 0544 ${UNPACKDIR}/banner.failsafe ${D}${sysconfdir}/banner.failsafe
 
     install -d ${D}${base_libdir}
     cp --preserve=mode,timestamps -R ${BF}/lib/preinit ${D}${base_libdir}
-    install -Dm 0644 ${WORKDIR}/10_sysinfo ${D}${base_libdir}/preinit/10_sysinfo
-    install -Dm 0644 ${WORKDIR}/00_preinit.conf ${D}${base_libdir}/preinit/00_preinit.conf
+    install -Dm 0644 ${UNPACKDIR}/10_sysinfo ${D}${base_libdir}/preinit/10_sysinfo
+    install -Dm 0644 ${UNPACKDIR}/00_preinit.conf ${D}${base_libdir}/preinit/00_preinit.conf
 
     # Early init + dev manager / coldplug
     install -Dm 0644 ${PD}/hotplug-preinit.json ${D}${sysconfdir}/hotplug-preinit.json

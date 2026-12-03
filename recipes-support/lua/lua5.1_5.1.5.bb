@@ -25,7 +25,7 @@ SRC_URI[sha256sum] = "2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738
 
 inherit pkgconfig binconfig
 
-S = "${WORKDIR}/lua-${PV}"
+S = "${UNPACKDIR}/lua-${PV}"
 
 UCLIBC_PATCHES += "file://uclibc-pthread.patch"
 SRC_URI:append_libc-uclibc = "${UCLIBC_PATCHES}"
@@ -54,7 +54,7 @@ do_install () {
     mv ${D}${bindir}/lua ${D}${bindir}/lua${V}
     mv ${D}${bindir}/luac ${D}${bindir}/luac${V}
     mv ${D}${libdir}/liblua.a ${D}${libdir}/lib${BPN}.a
-    install -D -m 644 ${WORKDIR}/${BPN}.pc ${D}${libdir}/pkgconfig/${BPN}.pc
+    install -D -m 644 ${UNPACKDIR}/${BPN}.pc ${D}${libdir}/pkgconfig/${BPN}.pc
     rmdir ${D}${datadir}/lua/${V}
     rmdir ${D}${datadir}/lua
 

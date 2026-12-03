@@ -1,3 +1,5 @@
+Upstream-Status: Pending
+
 Index: xtables-addons-2.12/extensions/pknock/xt_pknock.c
 ===================================================================
 --- xtables-addons-2.12.orig/extensions/pknock/xt_pknock.c

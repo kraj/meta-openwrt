@@ -1,3 +1,5 @@
+Upstream-Status: Pending
+
 diff --git a/commands-nas.c b/commands-nas.c
 index 476cd61..9c0a626 100644
 --- a/commands-nas.c

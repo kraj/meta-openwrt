@@ -7,7 +7,7 @@ SRC_URI = "file://inittab \
 
 inherit update-alternatives
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 INHIBIT_DEFAULT_DEPS = "1"
 
@@ -19,7 +19,7 @@ PROCD_ENABLED_TTYS ?= "${SYSVINIT_ENABLED_GETTYS}"
 
 do_install() {
     install -d ${D}${sysconfdir}
-    install -m 0644 ${WORKDIR}/inittab ${D}${sysconfdir}/inittab
+    install -m 0644 ${UNPACKDIR}/inittab ${D}${sysconfdir}/inittab
 
     set -x
     tmp="${SERIAL_CONSOLES}"

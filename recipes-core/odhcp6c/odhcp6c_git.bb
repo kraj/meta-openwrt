@@ -14,7 +14,6 @@ SRC_URI = "\
           git://git.openwrt.org/project/odhcp6c.git;protocol=https;branch=master;name=odhcp6c \
           "
 
-S = "${WORKDIR}/git"
 OF = "${S}/openwrt/package/network/ipv6/odhcp6c/files"
 
 inherit cmake pkgconfig openwrt openwrt-services openwrt-base-files

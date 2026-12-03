@@ -4,6 +4,7 @@ Date: Wed, 21 Oct 2015 18:55:07 -0700
 Subject: [PATCH] remove call to deprecated function luaL_openlib in lua 5.2
  and newer
 
+Upstream-Status: Pending
 Signed-off-by: Khem Raj <raj.khem@gmail.com>
 ---
  lua/uloop.c | 24 +++++++++++++++++++++---

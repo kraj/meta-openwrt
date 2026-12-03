@@ -13,7 +13,6 @@ SRC_URI = "git://git.openwrt.org/project/ugps.git;protocol=https;branch=master \
 
 SRCREV = "511a5b3c84fa715ef0305cf26c98619c12a4867a"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt
 

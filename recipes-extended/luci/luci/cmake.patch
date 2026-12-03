@@ -1,3 +1,5 @@
+Upstream-Status: Inappropriate [oe specific]
+
 --- /dev/null
 +++ b/CMakeLists.txt
 @@ -0,0 +1,32 @@

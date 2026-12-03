@@ -1,3 +1,5 @@
+Upstream-Status: Inappropriate [OpenWrt specific, from openwrt/packages]
+
 --- a/configure.ac
 +++ b/configure.ac
 @@ -83,5 +83,5 @@

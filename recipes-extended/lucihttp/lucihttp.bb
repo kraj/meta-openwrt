@@ -13,7 +13,6 @@ DEPENDS:class-target += " lua5.1 ucode"
 SRCREV = "6e68a1065f3ed1889e5fa053b206bd3aa108bd5f"
 SRC_URI = "git://github.com/jow-/lucihttp.git;branch=master;protocol=https"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt-lua
 

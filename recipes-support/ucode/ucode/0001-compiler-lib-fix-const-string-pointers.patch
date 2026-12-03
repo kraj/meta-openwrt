@@ -1,0 +1,110 @@
+From 00cdada613b83a844f75f1e78f27a856d7b42ac7 Mon Sep 17 00:00:00 2001
+From: Til Kaiser <mail@tk154.de>
+Date: Tue, 10 Mar 2026 11:21:41 +0100
+Subject: [PATCH] compiler, lib: fix const string pointers
+
+Use separate const char * variables for pointers into
+const input strings instead of reusing writable char * locals.
+
+This avoids discarded-qualifier and incompatible-pointer-type
+warnings with newer toolchains, without changing behavior.
+
+Upstream-Status: Backport [https://github.com/jow-/ucode/commit/beafcff845fcdbb46308ee54422661e80300079d]
+(lib/resolv.c part dropped, it does not apply to this revision and builds as is)
+
+Signed-off-by: Til Kaiser <mail@tk154.de>
+Signed-off-by: Khem Raj <raj.khem@gmail.com>
+---
+ compiler.c | 20 +++++++++++---------
+ lib.c      |  7 ++++---
+ 2 files changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/compiler.c b/compiler.c
+index 2cc9244..fb9acf9 100644
+--- a/compiler.c
++++ b/compiler.c
+@@ -3234,11 +3234,12 @@ static char *
+ uc_compiler_canonicalize_path(const char *path, const char *runpath)
+ {
+ 	char *p, *resolved;
++	const char *slash;
+ 
+ 	if (*path == '/')
+ 		xasprintf(&p, "%s", path);
+-	else if (runpath && (p = strrchr(runpath, '/')) != NULL)
+-		xasprintf(&p, "%.*s/%s", (int)(p - runpath), runpath, path);
++	else if (runpath && (slash = strrchr(runpath, '/')) != NULL)
++		xasprintf(&p, "%.*s/%s", (int)(slash - runpath), runpath, path);
+ 	else
+ 		xasprintf(&p, "./%s", path);
+ 
+@@ -3253,17 +3254,18 @@ static char *
+ uc_compiler_expand_module_path(const char *name, const char *runpath, const char *template)
+ {
+ 	int namelen, prefixlen;
++	const char *asterix;
+ 	char *path, *p;
+ 
+-	p = strchr(template, '*');
++	asterix = strchr(template, '*');
+ 
+-	if (!p)
++	if (!asterix)
+ 		return NULL;
+ 
+-	prefixlen = p - template;
++	prefixlen = asterix - template;
+ 	namelen = strlen(name);
+ 
+-	xasprintf(&path, "%.*s%.*s%s", prefixlen, template, namelen, name, p + 1);
++	xasprintf(&path, "%.*s%.*s%s", prefixlen, template, namelen, name, asterix + 1);
+ 
+ 	for (p = path + prefixlen; namelen > 0; namelen--, p++)
+ 		if (*p == '.')
+@@ -3352,8 +3354,8 @@ static bool
+ uc_compiler_is_dynlink_module(uc_compiler_t *compiler, const char *name, const char *path)
+ {
+ 	uc_search_path_t *dynlink_list = &compiler->parser->config->force_dynlink_list;
++	const char *dot;
+ 	size_t i;
+-	char *p;
+ 
+ 	for (i = 0; i < dynlink_list->count; i++)
+ 		if (!strcmp(dynlink_list->entries[i], name))
+@@ -3362,9 +3364,9 @@ uc_compiler_is_dynlink_module(uc_compiler_t *compiler, const char *name, const c
+ 	if (!path)
+ 		return false;
+ 
+-	p = strrchr(path, '.');
++	dot = strrchr(path, '.');
+ 
+-	return (p && !strcmp(p, ".so"));
++	return (dot && !strcmp(dot, ".so"));
+ }
+ 
+ static bool
+diff --git a/lib.c b/lib.c
+index 5d76cc8..a3cd3c8 100644
+--- a/lib.c
++++ b/lib.c
+@@ -2366,16 +2366,17 @@ out:
+ static char *
+ include_path(const char *curpath, const char *incpath)
+ {
++	const char *slash;
+ 	char *dup, *res;
+ 	int len;
+ 
+ 	if (*incpath == '/')
+ 		return realpath(incpath, NULL);
+ 
+-	dup = curpath ? strrchr(curpath, '/') : NULL;
++	slash = curpath ? strrchr(curpath, '/') : NULL;
+ 
+-	if (dup)
+-		len = asprintf(&res, "%.*s/%s", (int)(dup - curpath), curpath, incpath);
++	if (slash)
++		len = asprintf(&res, "%.*s/%s", (int)(slash - curpath), curpath, incpath);
+ 	else
+ 		len = asprintf(&res, "./%s", incpath);
+ 

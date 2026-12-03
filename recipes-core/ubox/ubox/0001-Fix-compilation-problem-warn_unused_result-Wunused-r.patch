@@ -3,6 +3,7 @@ From: Khem Raj <raj.khem@gmail.com>
 Date: Wed, 9 Dec 2020 22:28:20 -0800
 Subject: [PATCH] Fix compilation problem warn_unused_result [-Wunused-result]
 
+Upstream-Status: Pending
 Signed-off-by: Khem Raj <raj.khem@gmail.com>
 ---
  log/logd.c | 4 ++--

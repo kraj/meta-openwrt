@@ -2,6 +2,6 @@
 #
 # SPDX-License-Identifier: MIT
 
-FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}-${PV}:"
+FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}-1.38:"
 
 SRC_URI += "file://z300-fix_off_t_misdetection_triggered_without_LFS.patch"

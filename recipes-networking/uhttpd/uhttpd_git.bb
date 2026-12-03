@@ -14,7 +14,6 @@ SRC_URI = "\
 	  "
 
 SRCREV = "e3395cd90bed9b7b9fc319e79528fedcc0d947fe"
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt-services openwrt openwrt-base-files
 

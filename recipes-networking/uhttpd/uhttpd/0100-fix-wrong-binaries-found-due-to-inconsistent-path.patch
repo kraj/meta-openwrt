@@ -8,6 +8,9 @@ Subject: [PATCH] uhttpd: Fix CGI finds wrong binaries due to inconsistent PATH
     The PATH of the uhttpd CGI environment does not match the profile or init PATH
     which results in luci finding the wrong binaries compared to the command line or
     initscripts, when there is more than one binary of the same name.
+
+Upstream-Status: Pending
+
 --- a/main.c
 +++ b/main.c
 @@ -190,7 +190,7 @@ static void init_defaults_pre(void)

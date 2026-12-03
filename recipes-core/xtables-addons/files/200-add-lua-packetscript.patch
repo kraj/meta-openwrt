@@ -1,3 +1,5 @@
+Upstream-Status: Inappropriate [OpenWrt specific, from openwrt/packages]
+
 --- /dev/null
 +++ b/extensions/LUA/byte_array.c
 @@ -0,0 +1,145 @@

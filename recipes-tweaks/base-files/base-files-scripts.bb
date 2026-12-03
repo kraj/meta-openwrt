@@ -15,8 +15,7 @@ SRC_URI += "git://github.com/openwrt/openwrt.git;protocol=https;branch=openwrt-2
 
 SRCREV = "${OPENWRT_SRCREV}"
 
-S = "${WORKDIR}/git"
-SC = "${WORKDIR}/git/package/base-files/files"
+SC = "${S}/package/base-files/files"
 
 do_configure[noexec] = "1"
 do_compile[noexec] = "1"

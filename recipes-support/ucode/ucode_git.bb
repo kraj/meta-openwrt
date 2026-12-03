@@ -2,14 +2,15 @@ LICENSE = "ISC"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=b42eb47dc3802282b0d1be1bc8f5336c \
                     file://debian/copyright;md5=1675ccb2fa4c1fba3c778fd07a40b472"
 
-SRC_URI = "git://github.com/jow-/ucode.git;protocol=https;branch=master"
+SRC_URI = "git://github.com/jow-/ucode.git;protocol=https;branch=master \
+           file://0001-compiler-lib-fix-const-string-pointers.patch \
+           "
 
 # Modify these as desired
-PV = "1.0+git${SRCPV}"
+PV = "1.0+git"
 SRCREV = "344fa9e69da43ecdc4d8f7768d85d42639352405"
 PROVIDES = "ucode"
 
-S = "${WORKDIR}/git"
 
 DEPENDS = "json-c"
 

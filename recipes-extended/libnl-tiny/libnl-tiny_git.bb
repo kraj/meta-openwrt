@@ -11,7 +11,6 @@ SRCREV = "8e0555fb39f51a5d6436b4f1370850caa03611ea"
 SRC_URI = "git://git.openwrt.org/project/libnl-tiny.git;protocol=https;branch=master"
 
 inherit cmake pkgconfig
-S = "${WORKDIR}/git"
 
 FILES_SOLIBSDEV = ""
 FILES:${PN} += "${libdir}/*.so"

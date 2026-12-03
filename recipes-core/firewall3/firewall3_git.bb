@@ -13,7 +13,6 @@ SRC_URI = "git://git.openwrt.org/project/firewall3.git;protocol=https;branch=mas
 
 SRCREV = "12f6f143106257e0921c6ebbca2fe329cbeb3de6"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt openwrt-services openwrt-base-files
 
@@ -29,10 +28,10 @@ do_install:append() {
     install -d ${D}${sysconfdir}/hotplug.d/iface
     install -d ${D}${base_sbindir}
 
-    install -m 0755 ${WORKDIR}/git/openwrt/package/network/config/firewall/files/firewall.init ${D}${sysconfdir}/init.d/firewall
-    install -m 0644 ${WORKDIR}/git/openwrt/package/network/config/firewall/files/firewall.hotplug ${D}${sysconfdir}/hotplug.d/iface/20-firewall
-    install -m 0644 ${WORKDIR}/git/openwrt/package/network/config/firewall/files/firewall.config ${D}${sysconfdir}/config/firewall
-    install -m 0644 ${WORKDIR}/git/openwrt/package/network/config/firewall/files/firewall.user ${D}${sysconfdir}/firewall.user
+    install -m 0755 ${UNPACKDIR}/openwrt/package/network/config/firewall/files/firewall.init ${D}${sysconfdir}/init.d/firewall
+    install -m 0644 ${UNPACKDIR}/openwrt/package/network/config/firewall/files/firewall.hotplug ${D}${sysconfdir}/hotplug.d/iface/20-firewall
+    install -m 0644 ${UNPACKDIR}/openwrt/package/network/config/firewall/files/firewall.config ${D}${sysconfdir}/config/firewall
+    install -m 0644 ${UNPACKDIR}/openwrt/package/network/config/firewall/files/firewall.user ${D}${sysconfdir}/firewall.user
 
     ln -s ${sbindir}/firewall3 ${D}${base_sbindir}/fw3
 

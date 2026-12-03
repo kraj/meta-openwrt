@@ -1,3 +1,5 @@
+Upstream-Status: Pending
+
 diff --git a/signal.c b/signal.c
 index 9974153..d7cc8d2 100644
 --- a/signal.c

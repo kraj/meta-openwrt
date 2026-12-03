@@ -13,7 +13,6 @@ SRC_URI = "git://git.openwrt.org/project/ustream-ssl.git;protocol=https;branch=m
 
 SRCREV = "868fd8812f477c110f9c6c5252c0bd172167b94c"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt
 

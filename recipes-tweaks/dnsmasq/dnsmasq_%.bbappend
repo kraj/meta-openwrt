@@ -5,7 +5,7 @@
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
-OPENWRT_BASEPATH = "../git/openwrt"
+OPENWRT_BASEPATH = "${UNPACKDIR}/openwrt"
 
 SRC_URI += "file://99-dnsmasq.rules"
 
@@ -32,10 +32,10 @@ do_install:append() {
     install -d ${D}${sysconfdir}/udev/rules.d
     install -d ${D}${sbindir}
 
-    install -m 0755 ${WORKDIR}/git/openwrt/package/network/services/dnsmasq/files/dnsmasq.conf ${D}${sysconfdir}/
-    install -m 0755 ${WORKDIR}/git/openwrt/package/network/services/dnsmasq/files/dhcp.conf ${D}${sysconfdir}/config/dhcp
-    install -m 0755 ${WORKDIR}/git/openwrt/package/network/services/dnsmasq/files/dnsmasq.init ${D}${sysconfdir}/init.d/dnsmasq
-    install -m 0644 ${WORKDIR}/99-dnsmasq.rules ${D}${sysconfdir}/udev/rules.d/99-dnsmasq.rules
+    install -m 0755 ${UNPACKDIR}/openwrt/package/network/services/dnsmasq/files/dnsmasq.conf ${D}${sysconfdir}/
+    install -m 0755 ${UNPACKDIR}/openwrt/package/network/services/dnsmasq/files/dhcp.conf ${D}${sysconfdir}/config/dhcp
+    install -m 0755 ${UNPACKDIR}/openwrt/package/network/services/dnsmasq/files/dnsmasq.init ${D}${sysconfdir}/init.d/dnsmasq
+    install -m 0644 ${UNPACKDIR}/99-dnsmasq.rules ${D}${sysconfdir}/udev/rules.d/99-dnsmasq.rules
 
     # dnsmasq installs in /usr/bin, openwrt looks for it in /usr/sbin
     ln -s ${bindir}/dnsmasq ${D}${sbindir}/dnsmasq

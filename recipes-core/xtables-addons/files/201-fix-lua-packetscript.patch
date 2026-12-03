@@ -1,3 +1,5 @@
+Upstream-Status: Inappropriate [OpenWrt specific, from openwrt/packages]
+
 --- a/extensions/LUA/xt_LUA_target.c
 +++ b/extensions/LUA/xt_LUA_target.c
 @@ -19,7 +19,7 @@

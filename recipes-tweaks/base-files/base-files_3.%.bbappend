@@ -10,8 +10,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}-openwrt:"
 
 SRCREV = "${OPENWRT_SRCREV}"
 
-S = "${WORKDIR}"
-SG = "${WORKDIR}/git/openwrt"
+SG = "${UNPACKDIR}/openwrt"
 STMP = "${WORKDIR}/stmp"
 OPENWRT_BASEPATH = "${SG}"
 

@@ -4,6 +4,7 @@ Date: Wed, 9 Dec 2020 23:09:03 -0800
 Subject: [PATCH] Fix ignoring return value of 'write' declared with attribute
  'warn_unused_result'
 
+Upstream-Status: Pending
 Signed-off-by: Khem Raj <raj.khem@gmail.com>
 ---
  route.c | 2 +-

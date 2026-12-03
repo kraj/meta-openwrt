@@ -6,7 +6,7 @@ HOMEPAGE = "https://git.openwrt.org/?p=project/fstools.git;a=summary"
 # libubi is under GPL
 # libblkid-tiny is PD
 # libfstools is LGPL
-LICENSE = "LGPL-2.1-only & GPL-2.0-only & PD"
+LICENSE = "LGPL-2.1-only AND GPL-2.0-only AND LicenseRef-PD"
 LIC_FILES_CHKSUM = "file://ubi.c;beginline=1;endline=17;md5=8ccc371d64f0b3a8d91065b678dc7095"
 SECTION = "base"
 DEPENDS += "util-linux ubus"
@@ -17,7 +17,6 @@ SRC_URI = "git://git.openwrt.org/project/fstools.git;protocol=https;branch=maste
 
 SRCREV = "8c213b0416b1a9411725f3c138d6c8b60032fd2b"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt
 

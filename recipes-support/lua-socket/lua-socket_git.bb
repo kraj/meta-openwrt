@@ -15,7 +15,6 @@ SRC_URI = "git://github.com/diegonehab/luasocket.git;protocol=https;branch=maste
 
 SRCREV = "5b18e475f38fcf28429b1cc4b17baee3b9793a62"
 
-S = "${WORKDIR}/git"
 
 inherit openwrt
 

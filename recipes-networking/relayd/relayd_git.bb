@@ -14,7 +14,6 @@ SRC_URI = "git://git.openwrt.org/project/relayd.git;protocol=https;branch=master
 
 SRCREV = "f4d759be54ceb37714e9a6ca320d5b50c95e9ce9"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt
 

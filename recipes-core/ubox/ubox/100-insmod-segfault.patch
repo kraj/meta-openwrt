@@ -1,3 +1,5 @@
+Upstream-Status: Pending
+
 --- a/kmodloader.c
 +++ b/kmodloader.c
 @@ -605,6 +605,9 @@ static int main_insmod(int argc, char **

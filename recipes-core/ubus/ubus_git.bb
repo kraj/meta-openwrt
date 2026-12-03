@@ -12,7 +12,6 @@ SRC_URI = "git://git.openwrt.org/project/ubus.git;protocol=https;branch=master"
 
 SRCREV = "2bebf93cd3343fe49f22a05ef935e460d2d44f67"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt
 

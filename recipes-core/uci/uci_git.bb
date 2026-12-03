@@ -12,7 +12,6 @@ SRCREV = "f84f49f00fb70364f58b4cce72f1796a7190d370"
 SRC_URI = "git://git.openwrt.org/project/uci.git;protocol=https;branch=master;name=uci \
            "
 
-S = "${WORKDIR}/git"
 OR = "${S}/openwrt/package/system/uci/files"
 
 inherit cmake pkgconfig openwrt openwrt-base-files

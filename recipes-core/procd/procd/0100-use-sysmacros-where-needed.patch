@@ -1,3 +1,5 @@
+Upstream-Status: Pending
+
 Index: git/initd/early.c
 ===================================================================
 --- git.orig/initd/early.c

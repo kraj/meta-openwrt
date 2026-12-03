@@ -10,11 +10,11 @@ PACKAGECONFIG ??= "lua examples"
 PACKAGECONFIG[lua] = ""
 PACKAGECONFIG[examples] = ""
 
-LICENSE = "BSD-1-Clause&BSD-3-Clause"
-LICENSE += "${@bb.utils.contains('PACKAGECONFIG', 'examples', '&GPL-2.0-only', '', d)}"
-LICENSE:${PN} = "BSD-1-Clause&BSD-3-Clause"
-LICENSE:${PN}-lua = "BSD-1-Clause&BSD-3-Clause"
-LICENSE:${PN}-examples = "GPL-2.0-only&BSD-1-Clause&BSD-3-Clause"
+LICENSE = "BSD-1-Clause AND BSD-3-Clause"
+LICENSE += "${@bb.utils.contains('PACKAGECONFIG', 'examples', 'AND GPL-2.0-only', '', d)}"
+LICENSE:${PN} = "BSD-1-Clause AND BSD-3-Clause"
+LICENSE:${PN}-lua = "BSD-1-Clause AND BSD-3-Clause"
+LICENSE:${PN}-examples = "GPL-2.0-only AND BSD-1-Clause AND BSD-3-Clause"
 
 LIC_FILES_CHKSUM = "\
                    file://avl.c;endline=39;md5=00810155fed3d604816ec5814523d60a \
@@ -40,9 +40,8 @@ SRC_URI = "\
           "
 
 SRCREV = "d2223ef9da7172a84d1508733dc58840e1381e3c"
-PV = "2.0.0+git${SRCPV}"
+PV = "2.0.0+git"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt-lua
 

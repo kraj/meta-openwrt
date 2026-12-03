@@ -21,6 +21,7 @@ It appears that __UAPI_DEF_IF_NET_DEVICE_FLAGS_LOWER_UP_DORMANT_ECHO is
 getting set to 1, but __UAPI_DEF_IF_NET_DEVICE_FLAGS is set to 0 which
 causes IFF_LOWER_UP to get defined with an empty value.
 
+Upstream-Status: Pending
 Signed-off-by: Theodore A. Roth <theodore_roth@trimble.com>
 ---
  system-linux.c | 4 ++++

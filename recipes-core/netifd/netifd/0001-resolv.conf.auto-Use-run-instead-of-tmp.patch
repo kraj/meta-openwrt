@@ -23,6 +23,7 @@ doesn't exit in new namespace
 
 So moving the runtime configuration to /run here
 
+Upstream-Status: Inappropriate [configuration]
 Signed-off-by: Parthiban Nallathambi <pn@denx.de>
 Signed-off-by: Alejandro Hernandez <aehs29@gmail.com>
 

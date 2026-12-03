@@ -17,13 +17,12 @@ SRC_URI = "git://github.com/openwrt/luci.git;branch=openwrt-22.03;protocol=https
 
 inherit cmake openwrt pkgconfig
 
-prefix=""
-includedir="/usr/include"
-bindir="/usr/bin"
-libdir="/usr/${baselib}"
+prefix = ""
+includedir = "/usr/include"
+bindir = "/usr/bin"
+libdir = "/usr/${baselib}"
 
 OECMAKE_C_FLAGS += "-I${STAGING_INCDIR}/libnl3 -DDESTDIR=${D}"
 
-S = "${WORKDIR}/git"
 
 FILES:${PN} += "/www ${base_libdir} /usr/share /usr/libexec"

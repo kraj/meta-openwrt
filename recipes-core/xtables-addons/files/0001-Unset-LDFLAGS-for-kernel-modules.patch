@@ -8,6 +8,7 @@ where options are using -Wl, prefix to pass linker
 options, but when building kernel LD linker is used
 directly, therefore we do not need this option
 
+Upstream-Status: Inappropriate [oe specific]
 Signed-off-by: Khem Raj <raj.khem@gmail.com>
 ---
  extensions/Makefile.am | 2 +-

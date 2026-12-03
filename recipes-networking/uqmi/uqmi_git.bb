@@ -13,7 +13,6 @@ SRC_URI = "git://git.openwrt.org/project/uqmi.git;protocol=https;branch=master \
           "
 SRCREV = "56cb2d4056fef132ccf78dfb6f3074ae5d109992"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt
 

@@ -18,7 +18,6 @@ SRC_URI = "\
 
 SRCREV_netifd = "42c48866f1c1fce068f41536baa8dd2e80fc08d7"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt openwrt-services update-alternatives openwrt-base-files
 
@@ -45,7 +44,7 @@ do_install:append() {
     install -dm 0755 ${D}${sysconfdir}/config
 
     # If config_generate is not present we need a default network config
-    ${@bb.utils.contains('IMAGE_INSTALL', 'base-files ', '', 'install -Dm 0644 ${WORKDIR}/network.config ${D}${sysconfdir}/config/network', d)}
+    ${@bb.utils.contains('IMAGE_INSTALL', 'base-files ', '', 'install -Dm 0644 ${UNPACKDIR}/network.config ${D}${sysconfdir}/config/network', d)}
     # FIXME: Handle wireless case without config_generate
 
     install -dm 0755 ${D}/sbin

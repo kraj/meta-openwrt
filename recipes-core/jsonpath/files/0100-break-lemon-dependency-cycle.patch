@@ -11,6 +11,9 @@ We therefore update to a single add_custom_command that issues
 the lemon build then uses it to generate the parser.c that we want.
 
 Signed-of-by: Daniel F. Dickinson <cshored@thecshore.com>
+
+Upstream-Status: Pending
+
 Index: git/CMakeLists.txt
 ===================================================================
 --- git.orig/CMakeLists.txt

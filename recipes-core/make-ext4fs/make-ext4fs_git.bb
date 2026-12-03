@@ -13,7 +13,6 @@ SRC_URI = "git://git.openwrt.org/project/make_ext4fs.git;protocol=https;branch=m
 "
 SRCREV = "5c201be7d72aff735da27e17c29852e0cefe3e52"
 
-S = "${WORKDIR}/git"
 B = "${S}"
 
 CFLAGS += "-I${S}/include -I${S}/libsparse/include"

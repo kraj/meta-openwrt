@@ -19,7 +19,6 @@ SRCREV_jsonpath = "c7e938d6582a436dddc938539e72dd1320625c54"
 
 inherit cmake pkgconfig
 
-S = "${WORKDIR}/git"
 B = "${S}"
 
 do_install:append() {

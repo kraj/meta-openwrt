@@ -14,7 +14,6 @@ SRC_URI = "\
 
 SRCREV_rpcd = "82904bd4f92e5928d047db6396cc14ca2b07d89f"
 
-S = "${WORKDIR}/git"
 OR = "${S}/openwrt/package/system/rpcd/files"
 
 inherit cmake pkgconfig openwrt-services openwrt openwrt-base-files

@@ -3,6 +3,8 @@ From: Kas User <kas@example.com>
 Date: Tue, 4 Oct 2022 22:43:34 +0300
 Subject: [PATCH] fix-order-of-linker-cmdline-to-help-linking
 
+Upstream-Status: Pending
+
 ---
  Makefile | 8 +++-----
  1 file changed, 3 insertions(+), 5 deletions(-)

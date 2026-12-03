@@ -15,7 +15,6 @@ SRC_URI = "git://git.openwrt.org/project/odhcpd.git;protocol=https;branch=master
 
 SRCREV_odhcpd = "860ca900e41c5d0f98cc85e67b39977f6f2cb355"
 
-S = "${WORKDIR}/git"
 OF = "${S}/openwrt/package/network/services/odhcpd/files"
 
 inherit cmake pkgconfig openwrt openwrt-services openwrt-base-files

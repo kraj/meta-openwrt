@@ -13,6 +13,5 @@ SRC_URI = "git://git.openwrt.org/project/uclient.git;protocol=https;branch=maste
 
 SRCREV = "6a6011df3429ffa5958d12b1327eeda4fd9daa47"
 
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig openwrt

@@ -3,6 +3,8 @@ From: Kas User <kas@example.com>
 Date: Tue, 4 Oct 2022 22:59:16 +0300
 Subject: [PATCH] Replace loaL_reg with luaL_Reg according to lua5.1
 
+Upstream-Status: Pending
+
 ---
  iwinfo_lua.c | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)

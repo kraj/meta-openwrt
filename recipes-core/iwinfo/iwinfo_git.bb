@@ -18,7 +18,6 @@ SRC_URI = "git://git.openwrt.org/project/iwinfo.git;protocol=https;branch=master
            file://0003-Replace-typedef-loaL_reg-with-luaL_Reg.patch \
            "
 
-S = "${WORKDIR}/git"
 
 CFLAGS += "-fPIC"
 
